@@ -1,0 +1,57 @@
+@model IEnumerable<CarRentalApp.Models.Booking>
+@{ Layout = null; }
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Rentals - Car Rental</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+</head>
+<body class="bg-light p-5">
+    <div class="container">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h3 class="fw-bold mb-0">Active Rentals</h3>
+            <a asp-controller="Client" asp-action="Browse" class="btn btn-outline-primary btn-sm">
+                <i class="fa-solid fa-arrow-left me-1"></i> Back to Browse
+            </a>
+        </div>
+        
+        @if (!Model.Any())
+        {
+            <div class="text-center py-5">
+                <i class="fa-solid fa-car-burst fa-3x text-muted mb-3"></i>
+                <h5>No active rentals found</h5>
+                <p class="text-muted">You haven't booked any cars yet. Go back to browse and find your perfect ride!</p>
+                <a asp-controller="Client" asp-action="Browse" class="btn btn-primary mt-2">Browse Cars</a>
+            </div>
+        }
+        else
+        {
+            @foreach (var booking in Model)
+            {
+                <div class="card border-0 shadow-sm mb-3" style="border-left: 5px solid #198754; border-radius: 10px;">
+                    <div class="card-body">
+                        <h5 class="fw-bold text-success">
+                            @(booking.Car?.Brand?.Name ?? "Unknown") @(booking.Car?.Name ?? "Deleted Car")
+                        </h5>
+                        <div class="row mt-3">
+                            <div class="col-md-4">
+                                <i class="fa-solid fa-calendar-days text-muted"></i> Pick-up: <strong>@booking.StartDate.ToShortDateString()</strong>
+                            </div>
+                            <div class="col-md-4">
+                                <i class="fa-solid fa-calendar-check text-muted"></i> Return: <strong>@booking.EndDate.ToShortDateString()</strong>
+                            </div>
+                            <div class="col-md-4 text-end">
+                                <i class="fa-solid fa-dollar-sign text-success"></i> Total Paid: <strong class="text-success">$@booking.TotalPrice</strong>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        }
+    </div>
+</body>
+</html>

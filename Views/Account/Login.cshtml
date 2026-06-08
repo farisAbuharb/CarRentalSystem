@@ -1,0 +1,119 @@
+@model CarRentalApp.ViewModels.LoginViewModel
+@{
+    // لغينا الـ Layout عشان شاشة الدخول تكون لحالها بدون الـ Navbar اللي فوق
+    Layout = null; 
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login - Car Rental System</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <style>
+        body {
+            background-color: #f0f4fc; /* لون الخلفية الفاتح من الصورة */
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        .login-card {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            width: 100%;
+            max-width: 420px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        }
+        .logo-icon {
+            color: #4f3cc9; /* اللون البنفسجي/الأزرق من الديزاين */
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        .form-control {
+            border-radius: 8px;
+            padding: 10px 15px;
+            border: 1px solid #d1d5e0;
+        }
+        .form-control:focus {
+            border-color: #4f3cc9;
+            box-shadow: 0 0 0 0.2rem rgba(79, 60, 201, 0.25);
+        }
+        .btn-primary {
+            background-color: #4f3cc9;
+            border: none;
+            border-radius: 8px;
+            padding: 12px;
+            font-weight: 600;
+        }
+        .btn-primary:hover {
+            background-color: #3b2aa1;
+        }
+        /* تصميم كروت اختيار الصلاحية (Client / Admin) */
+        .role-card {
+            cursor: pointer;
+            transition: all 0.2s ease;
+            border: 2px solid #e1e5ee !important;
+        }
+        .role-card:hover {
+            border-color: #babcce !important;
+        }
+        /* لما يختار واحد فيهم بيتغير لونه للبنفسجي */
+        .role-radio:checked + .role-card {
+            border-color: #4f3cc9 !important;
+            background-color: #f8f7ff;
+            color: #4f3cc9;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="login-card text-center">
+        <div class="logo-icon">
+            🚙
+        </div>
+        <h3 class="fw-bold mb-1">Car Rental System</h3>
+        <p class="text-muted mb-4">Sign in to continue</p>
+
+        <form asp-action="Login" method="post" class="text-start">
+            
+            <div class="mb-3">
+                <label class="form-label fw-bold text-dark" style="font-size: 0.9rem;">Email</label>
+                <input asp-for="Email" class="form-control" placeholder="Enter your email" required />
+            </div>
+            
+            <div class="mb-4">
+                <label class="form-label fw-bold text-dark" style="font-size: 0.9rem;">Password</label>
+                <input asp-for="Password" type="password" class="form-control" placeholder="Enter your password" required />
+            </div>
+
+            <label class="form-label fw-bold text-dark mb-2" style="font-size: 0.9rem;">Login As</label>
+            <div class="d-flex justify-content-between mb-4">
+                <label class="flex-fill me-2 mb-0">
+                    <input type="radio" asp-for="Role" value="Client" class="d-none role-radio" checked>
+                    <div class="role-card text-center p-3 rounded">
+                        <div class="fs-3 mb-1">👤</div>
+                        <div class="fw-bold" style="font-size: 0.9rem;">Client</div>
+                    </div>
+                </label>
+                
+                <label class="flex-fill ms-2 mb-0">
+                    <input type="radio" asp-for="Role" value="Admin" class="d-none role-radio">
+                    <div class="role-card text-center p-3 rounded">
+                        <div class="fs-3 mb-1">👨‍💼</div>
+                        <div class="fw-bold" style="font-size: 0.9rem;">Admin</div>
+                    </div>
+                </label>
+            </div>
+
+            <button type="submit" class="btn btn-primary w-100 mt-2">
+                → Sign In
+            </button>
+        </form>
+    </div>
+
+</body>
+</html>

@@ -139,17 +139,22 @@ namespace CarRentalApp.Migrations
                 name: "Cars",
                 columns: table => new
                 {
-                    Id = table.Column<Guid>(type: "uuid", nullable: false),
+                    Id = table.Column<int>(type: "integer", nullable: false)
+                        .Annotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.IdentityByDefaultColumn),
+                    Name = table.Column<string>(type: "text", nullable: true),
+                    CarType = table.Column<string>(type: "text", nullable: true),
+                    Seats = table.Column<int>(type: "integer", nullable: false),
+                    Transmission = table.Column<string>(type: "text", nullable: true),
+                    ImageUrl = table.Column<string>(type: "text", nullable: true),
+                    FeaturesList = table.Column<string>(type: "text", nullable: true),
+                    Status = table.Column<string>(type: "text", nullable: false),
+                    Color = table.Column<string>(type: "text", nullable: true),
+                    RegistrationNumber = table.Column<string>(type: "text", nullable: true),
+                    PricePerDay = table.Column<decimal>(type: "numeric", nullable: false),
                     BrandId = table.Column<int>(type: "integer", nullable: false),
                     ModelId = table.Column<int>(type: "integer", nullable: false),
                     YearId = table.Column<int>(type: "integer", nullable: false),
-                    FuelTypeId = table.Column<int>(type: "integer", nullable: false),
-                    SeatsCount = table.Column<int>(type: "integer", nullable: false),
-                    Transmission = table.Column<string>(type: "text", nullable: false),
-                    PricePerDay = table.Column<decimal>(type: "numeric", nullable: false),
-                    Status = table.Column<int>(type: "integer", nullable: false),
-                    CarType = table.Column<int>(type: "integer", nullable: false),
-                    ImageUrl = table.Column<string>(type: "text", nullable: false)
+                    FuelTypeId = table.Column<int>(type: "integer", nullable: false)
                 },
                 constraints: table =>
                 {
@@ -185,7 +190,7 @@ namespace CarRentalApp.Migrations
                 columns: table => new
                 {
                     Id = table.Column<Guid>(type: "uuid", nullable: false),
-                    CarId = table.Column<Guid>(type: "uuid", nullable: false),
+                    CarId = table.Column<int>(type: "integer", nullable: false),
                     ClientId = table.Column<Guid>(type: "uuid", nullable: false),
                     StartDate = table.Column<DateTime>(type: "timestamp with time zone", nullable: false),
                     EndDate = table.Column<DateTime>(type: "timestamp with time zone", nullable: false),
@@ -213,7 +218,7 @@ namespace CarRentalApp.Migrations
                 name: "CarFeatures",
                 columns: table => new
                 {
-                    CarId = table.Column<Guid>(type: "uuid", nullable: false),
+                    CarId = table.Column<int>(type: "integer", nullable: false),
                     FeatureId = table.Column<int>(type: "integer", nullable: false)
                 },
                 constraints: table =>

@@ -1,0 +1,41 @@
+@model IEnumerable<CarRentalApp.Models.Car>
+
+@{
+    ViewData["Title"] = "Cars Inventory";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2>Cars Inventory</h2>
+    <a asp-action="Create" class="btn btn-primary">Add New Car</a>
+</div>
+
+<table class="table table-striped table-bordered table-hover">
+    <thead class="table-dark">
+        <tr>
+            <th>#</th>
+            <th>Brand</th>
+            <th>Model</th>
+            <th>Year</th>
+            <th>Fuel Type</th>
+            <th>Price/Day</th>
+            <th>Color</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model) {
+            <tr>
+                <td>@item.Id</td>
+                <td>@item.Brand.Name</td>
+                <td>@item.Model.Name</td>
+                <td>@item.Year.YearValue</td>
+                <td>@item.FuelType.Name</td>
+                <td class="fw-bold text-success">@item.PricePerDay JOD</td>
+                <td>@item.Color</td>
+                <td>
+                    <button class="btn btn-sm btn-secondary" disabled>Edit/Delete (Soon)</button>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

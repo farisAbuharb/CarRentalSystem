@@ -1,0 +1,59 @@
+<body>
+    <nav class="navbar-custom d-flex justify-content-between align-items-center">
+        <div class="d-flex align-items-center">
+            <i class="fa-solid fa-car-side text-primary fs-3 me-2" style="color: #4f3cc9 !important;"></i>
+            <div>
+                <h4 class="mb-0 fw-bold">Car Rental</h4>
+                <small class="text-muted">Welcome, Client User</small>
+            </div>
+        </div>
+        <a asp-controller="Account" asp-action="Login" class="text-decoration-none text-muted fw-bold">
+            <i class="fa-solid fa-arrow-right-from-bracket me-1"></i> Logout
+        </a>
+    </nav>
+
+    <div class="container mt-4">
+        <ul class="nav nav-tabs-custom">
+            <li class="nav-item">
+                <a class="nav-link active" asp-controller="Client" asp-action="Browse"><i class="fa-solid fa-house me-1"></i> Browse Cars</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" asp-controller="Client" asp-action="MyRentals"><i class="fa-regular fa-calendar me-1"></i> My Rentals</a>
+            </li>
+        </ul>
+
+        <div class="filter-card">
+            <h6 class="fw-bold mb-3"><i class="fa-solid fa-filter me-1"></i> Search & Filter</h6>
+            <div class="row g-3">
+                <div class="col-md-4">
+                    <label class="form-label text-muted small fw-bold">Search</label>
+                    <div class="input-group">
+                        <span class="input-group-text bg-white"><i class="fa-solid fa-magnifying-glass text-muted"></i></span>
+                        <input type="text" class="form-control border-start-0" placeholder="Search by name or brand...">
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label text-muted small fw-bold">Car Type</label>
+                    <select class="form-select">
+                        <option>All Types</option>
+                        <option>Sedan</option>
+                        <option>SUV</option>
+                        <option>Luxury</option>
+                        <option>Sports</option>
+                        <option>Economy</option>
+                    </select>
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label text-muted small fw-bold">Price Range</label>
+                    <select class="form-select">
+                        <option>All Prices</option>
+                        <option>Under $50</option>
+                        <option>$50 - $100</option>
+                        <option>Above $100</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+        
+        </div>
+</body>

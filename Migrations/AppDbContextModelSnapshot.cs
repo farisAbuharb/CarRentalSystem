@@ -28,8 +28,8 @@ namespace CarRentalApp.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uuid");
 
-                    b.Property<Guid>("CarId")
-                        .HasColumnType("uuid");
+                    b.Property<int>("CarId")
+                        .HasColumnType("integer");
 
                     b.Property<Guid>("ClientId")
                         .HasColumnType("uuid");
@@ -74,37 +74,50 @@ namespace CarRentalApp.Migrations
 
             modelBuilder.Entity("CarRentalApp.Models.Car", b =>
                 {
-                    b.Property<Guid>("Id")
+                    b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("uuid");
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
 
                     b.Property<int>("BrandId")
                         .HasColumnType("integer");
 
-                    b.Property<int>("CarType")
-                        .HasColumnType("integer");
+                    b.Property<string>("CarType")
+                        .HasColumnType("text");
+
+                    b.Property<string>("Color")
+                        .HasColumnType("text");
+
+                    b.Property<string>("FeaturesList")
+                        .HasColumnType("text");
 
                     b.Property<int>("FuelTypeId")
                         .HasColumnType("integer");
 
                     b.Property<string>("ImageUrl")
-                        .IsRequired()
                         .HasColumnType("text");
 
                     b.Property<int>("ModelId")
                         .HasColumnType("integer");
 
+                    b.Property<string>("Name")
+                        .HasColumnType("text");
+
                     b.Property<decimal>("PricePerDay")
                         .HasColumnType("numeric");
 
-                    b.Property<int>("SeatsCount")
+                    b.Property<string>("RegistrationNumber")
+                        .HasColumnType("text");
+
+                    b.Property<int>("Seats")
                         .HasColumnType("integer");
 
-                    b.Property<int>("Status")
-                        .HasColumnType("integer");
+                    b.Property<string>("Status")
+                        .IsRequired()
+                        .HasColumnType("text");
 
                     b.Property<string>("Transmission")
-                        .IsRequired()
                         .HasColumnType("text");
 
                     b.Property<int>("YearId")
@@ -125,8 +138,8 @@ namespace CarRentalApp.Migrations
 
             modelBuilder.Entity("CarRentalApp.Models.CarFeature", b =>
                 {
-                    b.Property<Guid>("CarId")
-                        .HasColumnType("uuid");
+                    b.Property<int>("CarId")
+                        .HasColumnType("integer");
 
                     b.Property<int>("FeatureId")
                         .HasColumnType("integer");
@@ -301,7 +314,7 @@ namespace CarRentalApp.Migrations
             modelBuilder.Entity("CarRentalApp.Models.Booking", b =>
                 {
                     b.HasOne("CarRentalApp.Models.Car", "Car")
-                        .WithMany("Bookings")
+                        .WithMany()
                         .HasForeignKey("CarId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
@@ -355,7 +368,7 @@ namespace CarRentalApp.Migrations
             modelBuilder.Entity("CarRentalApp.Models.CarFeature", b =>
                 {
                     b.HasOne("CarRentalApp.Models.Car", "Car")
-                        .WithMany("CarFeatures")
+                        .WithMany()
                         .HasForeignKey("CarId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
@@ -422,13 +435,6 @@ namespace CarRentalApp.Migrations
                     b.Navigation("Cars");
 
                     b.Navigation("Models");
-                });
-
-            modelBuilder.Entity("CarRentalApp.Models.Car", b =>
-                {
-                    b.Navigation("Bookings");
-
-                    b.Navigation("CarFeatures");
                 });
 
             modelBuilder.Entity("CarRentalApp.Models.Feature", b =>

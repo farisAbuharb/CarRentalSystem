@@ -26,10 +26,9 @@ app.UseRouting();
 app.UseAuthorization();
 
 app.MapStaticAssets();
-
 app.MapControllerRoute(
     name: "default",
-    pattern: "{controller=Home}/{action=Index}/{id?}")
+    pattern: "{controller=Account}/{action=Login}/{id?}") // كل الدنيا بتبدأ من الـ Login
     .WithStaticAssets();
 
 
