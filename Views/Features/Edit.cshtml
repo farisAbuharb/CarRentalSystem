@@ -1,0 +1,29 @@
+@model CarRentalApp.Models.Feature
+
+@{
+    ViewData["Title"] = "Edit Feature";
+}
+
+<h2>Edit Feature</h2>
+<hr />
+
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Edit">
+            <input type="hidden" asp-for="Id" /> <div class="form-group mb-3">
+                <label asp-for="Name" class="control-label fw-bold">Feature Name</label>
+                <input asp-for="Name" class="form-control" />
+                <span asp-validation-for="Name" class="text-danger"></span>
+            </div>
+            
+            <div class="form-group">
+                <input type="submit" value="Save Changes" class="btn btn-primary me-2" />
+                <a asp-action="Index" class="btn btn-secondary">Back to List</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}
