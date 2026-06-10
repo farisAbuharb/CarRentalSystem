@@ -1,5 +1,10 @@
 @model IEnumerable<CarRentalApp.Models.Booking>
-@{ Layout = null; }
+@{
+    Layout = null;
+    ViewData["Title"] = "My Rentals";
+    var totalBookings = Model.Count();
+    var activeBookings = Model.Count(booking => booking.Status == CarRentalApp.Models.Enums.BookingStatus.Active);
+}
 
 <!DOCTYPE html>
 <html lang="en">
@@ -7,51 +12,92 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>My Rentals - Car Rental</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
 </head>
-<body class="bg-light p-5">
-    <div class="container">
-        <div class="d-flex justify-content-between align-items-center mb-4">
-            <h3 class="fw-bold mb-0">Active Rentals</h3>
-            <a asp-controller="Client" asp-action="Browse" class="btn btn-outline-primary btn-sm">
-                <i class="fa-solid fa-arrow-left me-1"></i> Back to Browse
+<body class="client-page">
+    <div class="client-page-bg"></div>
+    <main class="client-shell">
+        <header class="client-topbar">
+            <div class="client-brand">
+                <div class="client-brand-mark">
+                    <i class="fa-solid fa-car-side"></i>
+                </div>
+                <div>
+                    <h1 class="client-brand-title">Car Rental</h1>
+                    <p class="client-brand-subtitle">Your rentals, organized</p>
+                </div>
+            </div>
+            <a asp-controller="Client" asp-action="Browse" class="client-logout">
+                <i class="fa-solid fa-arrow-left"></i>
+                <span>Back to Browse</span>
             </a>
-        </div>
-        
+        </header>
+
+        <section class="client-hero">
+            <div>
+                <p class="client-eyebrow">My Rentals</p>
+                <h2>All your bookings in one organized view.</h2>
+                <p class="client-hero-copy">Bookings are sorted from newest to oldest so you can quickly see the latest rentals and their dates.</p>
+            </div>
+            <div class="client-hero-stats">
+                <div class="client-stat-card">
+                    <span class="client-stat-value">@totalBookings</span>
+                    <span class="client-stat-label">total bookings</span>
+                </div>
+                <div class="client-stat-card accent">
+                    <span class="client-stat-value">@activeBookings</span>
+                    <span class="client-stat-label">active bookings</span>
+                </div>
+            </div>
+        </section>
+
         @if (!Model.Any())
         {
-            <div class="text-center py-5">
-                <i class="fa-solid fa-car-burst fa-3x text-muted mb-3"></i>
-                <h5>No active rentals found</h5>
-                <p class="text-muted">You haven't booked any cars yet. Go back to browse and find your perfect ride!</p>
-                <a asp-controller="Client" asp-action="Browse" class="btn btn-primary mt-2">Browse Cars</a>
-            </div>
+            <section class="client-empty-state">
+                <i class="fa-solid fa-car-burst"></i>
+                <h3>No active rentals found</h3>
+                <p>You haven't booked any cars yet. Go back to browse and find your perfect ride!</p>
+                <a asp-controller="Client" asp-action="Browse" class="client-primary-btn">Browse Cars</a>
+            </section>
         }
         else
         {
-            @foreach (var booking in Model)
-            {
-                <div class="card border-0 shadow-sm mb-3" style="border-left: 5px solid #198754; border-radius: 10px;">
-                    <div class="card-body">
-                        <h5 class="fw-bold text-success">
-                            @(booking.Car?.Brand?.Name ?? "Unknown") @(booking.Car?.Name ?? "Deleted Car")
-                        </h5>
-                        <div class="row mt-3">
-                            <div class="col-md-4">
-                                <i class="fa-solid fa-calendar-days text-muted"></i> Pick-up: <strong>@booking.StartDate.ToShortDateString()</strong>
+            <section class="rentals-grid">
+                @foreach (var booking in Model)
+                {
+                    <article class="rental-card">
+                        <div class="rental-card-top">
+                            <div>
+                                <p class="rental-label">Booking</p>
+                                <h3>@(booking.Car?.Brand?.Name ?? "Unknown") @(booking.Car?.Name ?? "Deleted Car")</h3>
+                                <span class="rental-meta">@booking.StartDate.ToString("MMM dd, yyyy") - @booking.EndDate.ToString("MMM dd, yyyy")</span>
                             </div>
-                            <div class="col-md-4">
-                                <i class="fa-solid fa-calendar-check text-muted"></i> Return: <strong>@booking.EndDate.ToShortDateString()</strong>
+                            <span class="rental-status">@booking.Status</span>
+                        </div>
+
+                        <div class="rental-card-body">
+                            <div>
+                                <span class="rental-key">Pick-up</span>
+                                <strong>@booking.StartDate.ToShortDateString()</strong>
                             </div>
-                            <div class="col-md-4 text-end">
-                                <i class="fa-solid fa-dollar-sign text-success"></i> Total Paid: <strong class="text-success">$@booking.TotalPrice</strong>
+                            <div>
+                                <span class="rental-key">Return</span>
+                                <strong>@booking.EndDate.ToShortDateString()</strong>
+                            </div>
+                            <div>
+                                <span class="rental-key">Total Paid</span>
+                                <strong class="rental-price">$@booking.TotalPrice.ToString("0")</strong>
                             </div>
                         </div>
-                    </div>
-                </div>
-            }
+                    </article>
+                }
+            </section>
         }
-    </div>
+    </main>
 </body>
 </html>

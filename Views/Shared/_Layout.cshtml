@@ -5,60 +5,43 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>@ViewData["Title"] - CarRentalApp</title>
     <script type="importmap"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/CarRentalApp.styles.css" asp-append-version="true" />
 </head>
-<body>
-    <header>
-        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
-            <div class="container-fluid">
-                <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">CarRentalApp</a>
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
-                        aria-expanded="false" aria-label="Toggle navigation">
-                        
-                    <span class="navbar-toggler-icon"></span>
-                </button>
-                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
-                    <ul class="navbar-nav flex-grow-1">
-                        <li class="nav-item">
-    <a class="nav-link text-dark fw-bold" asp-area="" asp-controller="Brands" asp-action="Index">Brands</a>
-</li>
-<li class="nav-item">
-    <a class="nav-link text-dark fw-bold" asp-area="" asp-controller="FuelTypes" asp-action="Index">Fuel Types</a>
-</li>
-<li class="nav-item">
-    <a class="nav-link text-dark fw-bold" asp-area="" asp-controller="Features" asp-action="Index">Features</a>
-</li>
-<li class="nav-item">
-    <a class="nav-link text-dark fw-bold" asp-area="" asp-controller="Years" asp-action="Index">Years</a>
-</li>
-<li class="nav-item">
-    <a class="nav-link text-dark fw-bold" asp-area="" asp-controller="Models" asp-action="Index">Models</a>
-</li>
-<li class="nav-item">
-    <a class="nav-link text-primary fw-bold" asp-area="" asp-controller="Cars" asp-action="Index">🚗 Cars Inventory</a>
-</li>
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Index">Home</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
-                        </li>
-                    </ul>
-                </div>
-            </div>
-        </nav>
-    </header>
-    <div class="container">
-        <main role="main" class="pb-3">
-            @RenderBody()
-        </main>
-    </div>
+<body class="app-layout">
+    <header class="app-topbar">
+        <div class="app-topbar-inner">
+            <a class="app-brand" asp-area="" asp-controller="Home" asp-action="Index">
+                <span class="app-brand-mark"><i class="fa-solid fa-car-side"></i></span>
+                <span class="app-brand-text">CarRentalApp</span>
+            </a>
 
-    <footer class="border-top footer text-muted">
-        <div class="container">
-            &copy; 2026 - CarRentalApp - <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+            <nav class="app-nav">
+                <a class="app-nav-link" asp-area="" asp-controller="Home" asp-action="Index">Home</a>
+                <a class="app-nav-link" asp-area="" asp-controller="Client" asp-action="Browse">Browse Cars</a>
+                <a class="app-nav-link" asp-area="" asp-controller="Client" asp-action="MyRentals">My Rentals</a>
+                <a class="app-nav-link" asp-area="" asp-controller="Cars" asp-action="Index">Cars Inventory</a>
+                <a class="app-nav-link" asp-area="" asp-controller="Brands" asp-action="Index">Brands</a>
+                <a class="app-nav-link" asp-area="" asp-controller="FuelTypes" asp-action="Index">Fuel Types</a>
+                <a class="app-nav-link" asp-area="" asp-controller="Features" asp-action="Index">Features</a>
+                <a class="app-nav-link" asp-area="" asp-controller="Years" asp-action="Index">Years</a>
+                <a class="app-nav-link" asp-area="" asp-controller="Models" asp-action="Index">Models</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="app-content">
+        @RenderBody()
+    </main>
+
+    <footer class="app-footer">
+        <div class="app-footer-inner">
+            <span>&copy; 2026 - CarRentalApp</span>
+            <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
         </div>
     </footer>
     <script src="~/lib/jquery/dist/jquery.min.js"></script>

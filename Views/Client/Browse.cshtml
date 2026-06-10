@@ -1,59 +1,356 @@
-<body>
-    <nav class="navbar-custom d-flex justify-content-between align-items-center">
-        <div class="d-flex align-items-center">
-            <i class="fa-solid fa-car-side text-primary fs-3 me-2" style="color: #4f3cc9 !important;"></i>
-            <div>
-                <h4 class="mb-0 fw-bold">Car Rental</h4>
-                <small class="text-muted">Welcome, Client User</small>
+@using System.Linq
+@using Microsoft.AspNetCore.Mvc.Rendering
+@model IEnumerable<CarRentalApp.Models.Car>
+@{
+    Layout = null;
+    ViewData["Title"] = "Browse Cars";
+
+    var searchTerm = ViewBag.SearchTerm as string ?? string.Empty;
+    var selectedCarType = ViewBag.SelectedCarType as string ?? "all";
+    var selectedPriceRange = ViewBag.SelectedPriceRange as string ?? "all";
+    var carTypeOptions = ViewBag.CarTypeOptions as IEnumerable<SelectListItem> ?? Enumerable.Empty<SelectListItem>();
+    var priceRangeOptions = ViewBag.PriceRangeOptions as IEnumerable<SelectListItem> ?? Enumerable.Empty<SelectListItem>();
+    var totalCars = Model.Count();
+}
+
+@functions {
+    private string ResolveImageUrl(Car car)
+    {
+        if (!string.IsNullOrWhiteSpace(car.ImageUrl))
+        {
+            return car.ImageUrl!;
+        }
+
+        var key = (car.CarType ?? string.Empty).Trim().ToLowerInvariant();
+
+        return key switch
+        {
+            "suv" => "https://images.unsplash.com/photo-1541899481282-d53bffe3c35d?auto=format&fit=crop&w=1200&q=80",
+            "sports" => "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1200&q=80",
+            "luxury" => "https://images.unsplash.com/photo-1502877338535-766e1452684a?auto=format&fit=crop&w=1200&q=80",
+            "economy" => "https://images.unsplash.com/photo-1550355291-bbee04a92027?auto=format&fit=crop&w=1200&q=80",
+            _ => "https://images.unsplash.com/photo-1494976388531-d1058494cdd8?auto=format&fit=crop&w=1200&q=80"
+        };
+    }
+
+    private string ResolveCardTitle(Car car)
+    {
+        if (!string.IsNullOrWhiteSpace(car.Name))
+        {
+            return car.Name!;
+        }
+
+        return $"{car.Brand?.Name ?? "Car"} {car.Model?.Name ?? string.Empty}".Trim();
+    }
+
+    private string ResolveYear(Car car)
+    {
+        return car.Year?.YearValue.ToString() ?? string.Empty;
+    }
+
+    private string ResolveBadge(Car car)
+    {
+        return !string.IsNullOrWhiteSpace(car.CarType) ? car.CarType! : "Available";
+    }
+
+    private string ResolveTransmission(Car car)
+    {
+        return !string.IsNullOrWhiteSpace(car.Transmission) ? car.Transmission! : "Auto";
+    }
+
+    private IEnumerable<string> ResolveFeatures(Car car)
+    {
+        if (!string.IsNullOrWhiteSpace(car.FeaturesList))
+        {
+            return car.FeaturesList.Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
+        }
+
+        return new[]
+        {
+            car.FuelType?.Name ?? "Fuel efficient",
+            ResolveTransmission(car),
+            $"{car.Seats} seats"
+        };
+    }
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - CarRentalApp</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body class="client-page">
+    <div class="client-page-bg"></div>
+    <main class="client-shell">
+        <header class="client-topbar">
+            <div class="client-brand">
+                <div class="client-brand-mark">
+                    <i class="fa-solid fa-car-side"></i>
+                </div>
+                <div>
+                    <h1 class="client-brand-title">Car Rental</h1>
+                    <p class="client-brand-subtitle">Welcome, Client User</p>
+                </div>
             </div>
-        </div>
-        <a asp-controller="Account" asp-action="Login" class="text-decoration-none text-muted fw-bold">
-            <i class="fa-solid fa-arrow-right-from-bracket me-1"></i> Logout
-        </a>
-    </nav>
+            <a asp-controller="Account" asp-action="Login" class="client-logout">
+                <i class="fa-solid fa-arrow-right-from-bracket"></i>
+                <span>Logout</span>
+            </a>
+        </header>
 
-    <div class="container mt-4">
-        <ul class="nav nav-tabs-custom">
-            <li class="nav-item">
-                <a class="nav-link active" asp-controller="Client" asp-action="Browse"><i class="fa-solid fa-house me-1"></i> Browse Cars</a>
-            </li>
-            <li class="nav-item">
-                <a class="nav-link" asp-controller="Client" asp-action="MyRentals"><i class="fa-regular fa-calendar me-1"></i> My Rentals</a>
-            </li>
-        </ul>
+        <section class="client-hero">
+            <div>
+                <p class="client-eyebrow">Premium rental inventory</p>
+                <h2>Browse cars built for quick discovery and confident booking.</h2>
+                <p class="client-hero-copy">Search by name or brand, narrow by vehicle type and price, then pick the car that fits the trip.</p>
+            </div>
+            <div class="client-hero-stats">
+                <div class="client-stat-card">
+                    <span class="client-stat-value">@totalCars</span>
+                    <span class="client-stat-label">cars available</span>
+                </div>
+                <div class="client-stat-card accent">
+                    <span class="client-stat-value">5</span>
+                    <span class="client-stat-label">starter filters</span>
+                </div>
+            </div>
+        </section>
 
-        <div class="filter-card">
-            <h6 class="fw-bold mb-3"><i class="fa-solid fa-filter me-1"></i> Search & Filter</h6>
-            <div class="row g-3">
-                <div class="col-md-4">
-                    <label class="form-label text-muted small fw-bold">Search</label>
-                    <div class="input-group">
-                        <span class="input-group-text bg-white"><i class="fa-solid fa-magnifying-glass text-muted"></i></span>
-                        <input type="text" class="form-control border-start-0" placeholder="Search by name or brand...">
+        <nav class="client-tabs">
+            <a class="client-tab active" asp-controller="Client" asp-action="Browse">
+                <i class="fa-solid fa-house"></i>
+                <span>Browse Cars</span>
+            </a>
+            <a class="client-tab" asp-controller="Client" asp-action="MyRentals">
+                <i class="fa-regular fa-calendar"></i>
+                <span>My Rentals</span>
+            </a>
+        </nav>
+
+        <section class="client-panel">
+            <div class="client-panel-header">
+                <div>
+                    <p class="client-panel-kicker">Search & Filter</p>
+                    <h3>Find the right car faster</h3>
+                </div>
+                <span class="client-panel-hint">@totalCars available</span>
+            </div>
+
+            <form asp-action="Browse" asp-controller="Client" method="get" class="client-filter-form">
+                <div class="client-field">
+                    <label for="searchTerm">Search</label>
+                    <div class="client-input-wrap">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <input id="searchTerm" name="searchTerm" type="text" value="@searchTerm" placeholder="Search by name or brand..." />
                     </div>
                 </div>
-                <div class="col-md-4">
-                    <label class="form-label text-muted small fw-bold">Car Type</label>
-                    <select class="form-select">
-                        <option>All Types</option>
-                        <option>Sedan</option>
-                        <option>SUV</option>
-                        <option>Luxury</option>
-                        <option>Sports</option>
-                        <option>Economy</option>
+
+                <div class="client-field">
+                    <label for="carType">Car Type</label>
+                    <select id="carType" name="carType" class="client-select">
+                        @foreach (var option in carTypeOptions)
+                        {
+                            if (option.Value == selectedCarType)
+                            {
+                                <option value="@option.Value" selected>@option.Text</option>
+                            }
+                            else
+                            {
+                                <option value="@option.Value">@option.Text</option>
+                            }
+                        }
                     </select>
                 </div>
-                <div class="col-md-4">
-                    <label class="form-label text-muted small fw-bold">Price Range</label>
-                    <select class="form-select">
-                        <option>All Prices</option>
-                        <option>Under $50</option>
-                        <option>$50 - $100</option>
-                        <option>Above $100</option>
+
+                <div class="client-field">
+                    <label for="priceRange">Price Range</label>
+                    <select id="priceRange" name="priceRange" class="client-select">
+                        @foreach (var option in priceRangeOptions)
+                        {
+                            if (option.Value == selectedPriceRange)
+                            {
+                                <option value="@option.Value" selected>@option.Text</option>
+                            }
+                            else
+                            {
+                                <option value="@option.Value">@option.Text</option>
+                            }
+                        }
                     </select>
+                </div>
+
+                <div class="client-filter-actions">
+                    <button type="submit" class="client-primary-btn">
+                        <i class="fa-solid fa-filter"></i>
+                        <span>Apply Filters</span>
+                    </button>
+                    <a asp-action="Browse" asp-controller="Client" class="client-secondary-btn">Reset</a>
+                </div>
+            </form>
+        </section>
+
+        <section class="client-results-header">
+            <p>@totalCars cars available</p>
+        </section>
+
+        @if (!Model.Any())
+        {
+            <section class="client-empty-state">
+                <i class="fa-solid fa-car-side"></i>
+                <h3>No cars matched your filters</h3>
+                <p>Try widening the price range or clearing the search term.</p>
+                <a asp-action="Browse" asp-controller="Client" class="client-primary-btn">Show All Cars</a>
+            </section>
+        }
+        else
+        {
+            <section class="car-grid">
+                @foreach (var car in Model)
+                {
+                    var features = ResolveFeatures(car).Take(3).ToArray();
+                    <article class="car-card">
+                        <div class="car-card-image">
+                            <img src="@ResolveImageUrl(car)" alt="@ResolveCardTitle(car)" />
+                            <span class="car-card-badge">@ResolveBadge(car)</span>
+                        </div>
+
+                        <div class="car-card-body">
+                            <div class="car-card-heading">
+                                <div>
+                                    <h4>@ResolveCardTitle(car)</h4>
+                                    <p>@ResolveYear(car)</p>
+                                </div>
+                                <span class="car-type-pill">@ResolveBadge(car)</span>
+                            </div>
+
+                            <div class="car-specs">
+                                <div class="car-spec">
+                                    <i class="fa-regular fa-user"></i>
+                                    <span>@car.Seats</span>
+                                </div>
+                                <div class="car-spec">
+                                    <i class="fa-solid fa-gears"></i>
+                                    <span>@ResolveTransmission(car)</span>
+                                </div>
+                                <div class="car-spec">
+                                    <i class="fa-solid fa-gas-pump"></i>
+                                    <span>@(car.FuelType?.Name ?? "Fuel")</span>
+                                </div>
+                            </div>
+
+                            <div class="car-features">
+                                @foreach (var feature in features)
+                                {
+                                    <span>@feature</span>
+                                }
+                            </div>
+
+                            <div class="car-card-footer">
+                                <div class="car-price">
+                                    <strong>$@car.PricePerDay.ToString("0")</strong>
+                                    <span>per day</span>
+                                </div>
+                                <button
+                                    type="button"
+                                    class="client-primary-btn rent-now-btn"
+                                    data-booking-trigger="true"
+                                    data-car-id="@car.Id"
+                                    data-car-title="@ResolveCardTitle(car)"
+                                    data-car-year="@ResolveYear(car)"
+                                    data-car-type="@ResolveBadge(car)"
+                                    data-car-price="@car.PricePerDay.ToString(System.Globalization.CultureInfo.InvariantCulture)"
+                                    data-car-image="@ResolveImageUrl(car)"
+                                    data-car-seats="@car.Seats"
+                                    data-car-transmission="@ResolveTransmission(car)"
+                                    data-car-features="@string.Join("||", features)"
+                                >
+                                    Rent Now
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+                }
+            </section>
+        }
+
+        <div class="modal fade booking-modal" id="bookingModal" tabindex="-1" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered modal-xl">
+                <div class="modal-content booking-modal-content">
+                    <div class="booking-modal-header">
+                        <h3>Complete Your Booking</h3>
+                        <button type="button" class="booking-close-btn" data-bs-dismiss="modal" aria-label="Close">
+                            <i class="fa-solid fa-xmark"></i>
+                        </button>
+                    </div>
+
+                    <div class="booking-modal-body">
+                        <div class="booking-vehicle-card">
+                            <img id="bookingCarImage" src="" alt="Selected car" />
+                            <div class="booking-vehicle-info">
+                                <h4 id="bookingCarTitle"></h4>
+                                <p id="bookingCarMeta"></p>
+                                <div id="bookingCarFeatures" class="booking-feature-chips"></div>
+                            </div>
+                            <div class="booking-rate-block">
+                                <strong id="bookingCarPrice"></strong>
+                                <span>per day</span>
+                            </div>
+                        </div>
+
+                        <form asp-controller="Client" asp-action="ConfirmBooking" method="post" id="bookingForm" class="booking-form-grid">
+                            @Html.AntiForgeryToken()
+                            <input type="hidden" id="bookingCarId" name="CarId" />
+                            <input type="hidden" id="bookingStartDate" name="StartDate" />
+                            <input type="hidden" id="bookingEndDate" name="EndDate" />
+
+                            <div class="booking-date-grid">
+                                <div class="booking-field">
+                                    <label for="bookingStartDateDisplay"><i class="fa-regular fa-calendar"></i> Start Date</label>
+                                    <input type="text" id="bookingStartDateDisplay" autocomplete="off" inputmode="numeric" placeholder="MM/DD/YYYY" />
+                                </div>
+
+                                <div class="booking-field">
+                                    <label for="bookingEndDateDisplay"><i class="fa-regular fa-calendar"></i> End Date</label>
+                                    <input type="text" id="bookingEndDateDisplay" autocomplete="off" inputmode="numeric" placeholder="MM/DD/YYYY" />
+                                </div>
+                            </div>
+
+                            <div class="booking-summary-box">
+                                <div class="booking-summary-row">
+                                    <span>Daily Rate</span>
+                                    <strong id="bookingDailyRate">$0</strong>
+                                </div>
+                                <div class="booking-summary-row">
+                                    <span>Number of Days</span>
+                                    <strong id="bookingNumberOfDays">1</strong>
+                                </div>
+                                <div class="booking-summary-divider"></div>
+                                <div class="booking-summary-row total">
+                                    <span>Total Price</span>
+                                    <strong id="bookingTotalPrice">$0</strong>
+                                </div>
+                            </div>
+
+                            <div class="booking-actions">
+                                <button type="submit" class="booking-submit-btn">Confirm Booking</button>
+                                <button type="button" class="booking-cancel-btn" data-bs-dismiss="modal">Cancel</button>
+                            </div>
+                        </form>
+                    </div>
                 </div>
             </div>
         </div>
-        
-        </div>
+    </main>
+
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
 </body>
+</html>

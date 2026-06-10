@@ -1,7 +1,6 @@
 @model CarRentalApp.ViewModels.LoginViewModel
 @{
-    // لغينا الـ Layout عشان شاشة الدخول تكون لحالها بدون الـ Navbar اللي فوق
-    Layout = null; 
+    Layout = null;
 }
 
 <!DOCTYPE html>
@@ -9,111 +8,89 @@
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Login - Car Rental System</title>
+    <title>Login - Car Rental App</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
-    <style>
-        body {
-            background-color: #f0f4fc; /* لون الخلفية الفاتح من الصورة */
-            height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        }
-        .login-card {
-            background: white;
-            border-radius: 20px;
-            padding: 40px;
-            width: 100%;
-            max-width: 420px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
-        }
-        .logo-icon {
-            color: #4f3cc9; /* اللون البنفسجي/الأزرق من الديزاين */
-            font-size: 2.5rem;
-            margin-bottom: 10px;
-        }
-        .form-control {
-            border-radius: 8px;
-            padding: 10px 15px;
-            border: 1px solid #d1d5e0;
-        }
-        .form-control:focus {
-            border-color: #4f3cc9;
-            box-shadow: 0 0 0 0.2rem rgba(79, 60, 201, 0.25);
-        }
-        .btn-primary {
-            background-color: #4f3cc9;
-            border: none;
-            border-radius: 8px;
-            padding: 12px;
-            font-weight: 600;
-        }
-        .btn-primary:hover {
-            background-color: #3b2aa1;
-        }
-        /* تصميم كروت اختيار الصلاحية (Client / Admin) */
-        .role-card {
-            cursor: pointer;
-            transition: all 0.2s ease;
-            border: 2px solid #e1e5ee !important;
-        }
-        .role-card:hover {
-            border-color: #babcce !important;
-        }
-        /* لما يختار واحد فيهم بيتغير لونه للبنفسجي */
-        .role-radio:checked + .role-card {
-            border-color: #4f3cc9 !important;
-            background-color: #f8f7ff;
-            color: #4f3cc9;
-        }
-    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
 </head>
-<body>
-
-    <div class="login-card text-center">
-        <div class="logo-icon">
-            🚙
-        </div>
-        <h3 class="fw-bold mb-1">Car Rental System</h3>
-        <p class="text-muted mb-4">Sign in to continue</p>
-
-        <form asp-action="Login" method="post" class="text-start">
-            
-            <div class="mb-3">
-                <label class="form-label fw-bold text-dark" style="font-size: 0.9rem;">Email</label>
-                <input asp-for="Email" class="form-control" placeholder="Enter your email" required />
+<body class="login-page">
+    <div class="login-page-bg"></div>
+    <main class="login-shell">
+        <section class="login-visual">
+            <div class="login-brand-badge">
+                <i class="fa-solid fa-car-side"></i>
             </div>
-            
-            <div class="mb-4">
-                <label class="form-label fw-bold text-dark" style="font-size: 0.9rem;">Password</label>
-                <input asp-for="Password" type="password" class="form-control" placeholder="Enter your password" required />
+            <p class="login-kicker">Car Rental Platform</p>
+            <h1>Book smarter. Drive better.</h1>
+            <p class="login-copy">A focused, premium booking workspace for clients and admins with clear search, filters, and fleet management.</p>
+
+            <div class="login-points">
+                <div>
+                    <strong>Browse</strong>
+                    <span>Discover available cars fast</span>
+                </div>
+                <div>
+                    <strong>Reserve</strong>
+                    <span>Move from discovery to booking</span>
+                </div>
+                <div>
+                    <strong>Manage</strong>
+                    <span>Keep inventory organized</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="login-card">
+            <div class="login-card-header">
+                <span class="login-chip">Welcome back</span>
+                <h2>Sign in to continue</h2>
+                <p>Use your account to access the rental dashboard.</p>
             </div>
 
-            <label class="form-label fw-bold text-dark mb-2" style="font-size: 0.9rem;">Login As</label>
-            <div class="d-flex justify-content-between mb-4">
-                <label class="flex-fill me-2 mb-0">
-                    <input type="radio" asp-for="Role" value="Client" class="d-none role-radio" checked>
-                    <div class="role-card text-center p-3 rounded">
-                        <div class="fs-3 mb-1">👤</div>
-                        <div class="fw-bold" style="font-size: 0.9rem;">Client</div>
+            <form asp-action="Login" method="post" class="login-form">
+                <div class="login-field">
+                    <label asp-for="Email">Email</label>
+                    <div class="login-input-wrap">
+                        <i class="fa-regular fa-envelope"></i>
+                        <input asp-for="Email" class="form-control" placeholder="Enter your email" />
                     </div>
-                </label>
-                
-                <label class="flex-fill ms-2 mb-0">
-                    <input type="radio" asp-for="Role" value="Admin" class="d-none role-radio">
-                    <div class="role-card text-center p-3 rounded">
-                        <div class="fs-3 mb-1">👨‍💼</div>
-                        <div class="fw-bold" style="font-size: 0.9rem;">Admin</div>
+                    <span asp-validation-for="Email" class="text-danger small"></span>
+                </div>
+
+                <div class="login-field">
+                    <label asp-for="Password">Password</label>
+                    <div class="login-input-wrap">
+                        <i class="fa-solid fa-lock"></i>
+                        <input asp-for="Password" type="password" class="form-control" placeholder="Enter your password" />
                     </div>
-                </label>
-            </div>
+                    <span asp-validation-for="Password" class="text-danger small"></span>
+                </div>
 
-            <button type="submit" class="btn btn-primary w-100 mt-2">
-                → Sign In
-            </button>
-        </form>
-    </div>
+                <div class="login-field">
+                    <label>Login As</label>
+                    <div class="login-role-grid">
+                        <label class="login-role-card">
+                            <input type="radio" asp-for="Role" value="Client" class="login-role-radio" checked />
+                            <span class="login-role-icon"><i class="fa-solid fa-user"></i></span>
+                            <span class="login-role-title">Client</span>
+                            <span class="login-role-copy">Browse cars and manage rentals.</span>
+                        </label>
 
+                        <label class="login-role-card">
+                            <input type="radio" asp-for="Role" value="Admin" class="login-role-radio" />
+                            <span class="login-role-icon"><i class="fa-solid fa-user-shield"></i></span>
+                            <span class="login-role-title">Admin</span>
+                            <span class="login-role-copy">Manage inventory and settings.</span>
+                        </label>
+                    </div>
+                </div>
+
+                <button type="submit" class="login-submit-btn">Sign In</button>
+            </form>
+        </section>
+    </main>
 </body>
 </html>
